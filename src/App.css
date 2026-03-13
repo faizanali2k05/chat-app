@@ -5,14 +5,43 @@
 }
 
 :root{
-  --bg-1: #000000;
+  --bg-1: #0b1220;
   --bg-2: #ffffff;
   --panel: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
-  --accent-start: #ffffff;
-  --accent-end: #000000;
-  --muted:#bdbdbd;
-  --glass: rgba(255,255,255,0.02);
+  --accent-start: #7c5cff;
+  --accent-end: #4a2cff;
+  --accent: var(--accent-start);
+  --muted: #9aa4b2;
+  --glass: rgba(255,255,255,0.03);
   --card-radius:16px;
+}
+
+/* Theme variants: black, white, blue */
+:root[data-theme="black"]{
+  --bg: #0b1220;
+  --text: #ffffff;
+  --accent-start: #2b6ef6;
+  --accent-end: #1950d9;
+  --panel-bg: rgba(255,255,255,0.03);
+  --card-bg: rgba(255,255,255,0.02);
+}
+
+:root[data-theme="white"]{
+  --bg: #ffffff;
+  --text: #0b1220;
+  --accent-start: #2b6ef6;
+  --accent-end: #1950d9;
+  --panel-bg: #f8fafc;
+  --card-bg: #ffffff;
+}
+
+:root[data-theme="blue"]{
+  --bg: #0f4b9e;
+  --text: #ffffff;
+  --accent-start: #0a58d1;
+  --accent-end: #083eaa;
+  --panel-bg: rgba(255,255,255,0.04);
+  --card-bg: rgba(255,255,255,0.02);
 }
 
 :root[data-theme="light"]{
@@ -25,10 +54,10 @@
 }
 
 body{
-  background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.03), transparent 10%),
-    linear-gradient(180deg, var(--bg-1) 0%, #121212 40%, #1f1f1f 100%);
+  background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 8%),
+    linear-gradient(180deg, var(--bg) 0%, rgba(0,0,0,0.05) 60%);
   font-family: "Source Code Pro", Menlo, Monaco, Consolas, monospace, Inter, system-ui;
-  color: #f5f5f5;
+  color: var(--text);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   background-attachment: fixed;
@@ -74,8 +103,8 @@ body{
 
 .chat-header input{
   background: var(--glass);
-  border: 1px solid rgba(255,255,255,0.04);
-  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: inherit;
   padding: 0.45rem 0.6rem;
   border-radius: 8px;
   outline: none;
@@ -89,6 +118,13 @@ body{
   overflow:auto;
   border: 1px solid rgba(255,255,255,0.04);
   box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+}
+
+.message-list .list-group-item{
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0;
+  color: inherit;
 }
 
 .message-list ul{
@@ -107,16 +143,16 @@ body{
 }
 
 .message-bubble{
-  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.06));
+  background: rgba(255,255,255,0.03);
   padding: 0.6rem 0.9rem;
   border-radius: 12px;
-  border-left: 4px solid rgba(255,255,255,0.06);
+  border-left: 4px solid rgba(124,92,255,0.2);
   box-shadow: 0 6px 18px rgba(0,0,0,0.6);
 }
 
 .message-bubble strong{
   display:block;
-  color:#f8f8f8;
+  color:#ffffff;
   font-weight:700;
 }
 
@@ -132,19 +168,30 @@ body{
   border-radius:10px;
   border:1px solid rgba(255,255,255,0.04);
   background: rgba(255,255,255,0.02);
-  color: #f5f5f5;
+  color: inherit;
   outline:none;
 }
 
 .send-message button{
   background: linear-gradient(90deg,var(--accent-start), var(--accent-end));
-  color:#000;
+  color:#fff;
   border:none;
   padding:0.55rem 0.9rem;
   border-radius:10px;
   cursor:pointer;
   font-weight:700;
 }
+
+/* make bootstrap cards/list items inherit colors */
+.card, .card-body, .list-group-item{
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+}
+
+.theme-toggle{ display:flex; gap:0.5rem; justify-content:flex-end; margin-bottom:0.5rem }
+.theme-toggle button{ padding:0.35rem 0.6rem; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:transparent; color:var(--text); cursor:pointer }
+.theme-toggle button.active{ background: linear-gradient(90deg,var(--accent-start),var(--accent-end)); color:#fff; border:none }
 
 .send-message button:active{ transform: translateY(1px) }
 
