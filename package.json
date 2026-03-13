@@ -12,11 +12,10 @@
   "dependencies": {
     "convex": "^1.32.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
-  "optionalDependencies": {
+    "react-dom": "^19.2.0",
     "bootstrap": "^5.3.2",
-    "react-bootstrap": "^2.8.0"
+    "react-bootstrap": "^2.8.0",
+    "@popperjs/core": "^2.11.8"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
