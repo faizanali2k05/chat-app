@@ -20,7 +20,7 @@ export default function SendMessage({ user = 'Anonymous' }) {
         <FormControl
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Type a message"
+          placeholder="Type a message..."
         />
         <Button type="submit" variant="primary">
           Send

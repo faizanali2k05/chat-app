@@ -6,34 +6,34 @@ import { Row, Col, Form, Card, Button } from 'react-bootstrap'
 export default function Chat() {
   const [user, setUser] = useState('You')
   const [theme, setTheme] = useState(() =>
-    typeof window !== 'undefined' ? localStorage.getItem('theme') || 'black' : 'black'
+    typeof window !== 'undefined' ? localStorage.getItem('theme') || 'dark' : 'dark'
   )
 
   useEffect(() => {
     try {
       document.documentElement.setAttribute('data-theme', theme)
       localStorage.setItem('theme', theme)
-    } catch (e) {
-      // ignore
+    } catch {
+      // storage access may fail
     }
   }, [theme])
 
   return (
     <div className="chat">
       <div className="theme-toggle">
-        <Button size="sm" variant="light" className={theme === 'black' ? 'active' : ''} onClick={() => setTheme('black')}>Black</Button>
-        <Button size="sm" variant="light" className={theme === 'white' ? 'active' : ''} onClick={() => setTheme('white')}>White</Button>
-        <Button size="sm" variant="light" className={theme === 'blue' ? 'active' : ''} onClick={() => setTheme('blue')}>Blue</Button>
+        <Button size="sm" className={theme === 'dark' ? 'active' : ''} onClick={() => setTheme('dark')}>Dark</Button>
+        <Button size="sm" className={theme === 'blue' ? 'active' : ''} onClick={() => setTheme('blue')}>Blue</Button>
+        <Button size="sm" className={theme === 'midnight' ? 'active' : ''} onClick={() => setTheme('midnight')}>Midnight</Button>
       </div>
-      <Card className="mb-3">
+      <Card className="mb-3 user-card">
         <Card.Body>
           <Form>
             <Form.Group controlId="userName">
-              <Form.Label className="mb-0">Name</Form.Label>
+              <Form.Label className="mb-0">Display Name</Form.Label>
               <Form.Control
                 value={user}
                 onChange={(e) => setUser(e.target.value)}
-                placeholder="Your display name"
+                placeholder="Enter your name"
               />
             </Form.Group>
           </Form>

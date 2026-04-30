@@ -1,25 +1,25 @@
 import Chat from './components/Chat'
 import './App.css'
-import { Container, Navbar } from 'react-bootstrap'
-import logo from './assets/logo.png'
+import { Container } from 'react-bootstrap'
+import logo from './assets/logo.svg'
 
 function App() {
   return (
     <div className="App">
-      <Navbar bg="light" expand="md" className="mb-3">
+      <nav className="navbar-custom">
         <Container>
-          <Navbar.Brand href="#home">
+          <a href="#home" className="navbar-brand-custom">
             <img
               alt="logo"
               src={logo}
-              width="36"
-              height="36"
-              className="d-inline-block align-top me-2"
+              width="42"
+              height="42"
+              className="logo-img"
             />
-            Chat App
-          </Navbar.Brand>
+            ChatFlow
+          </a>
         </Container>
-      </Navbar>
+      </nav>
       <Container>
         <Chat />
       </Container>

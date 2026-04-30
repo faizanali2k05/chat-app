@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a3a5c"/>
+      <stop offset="50%" style="stop-color:#0d2137"/>
+      <stop offset="100%" style="stop-color:#0a1628"/>
+    </linearGradient>
+    <linearGradient id="bubbleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="bubbleGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#60a5fa"/>
+      <stop offset="100%" style="stop-color:#2563eb"/>
+    </linearGradient>
+    <linearGradient id="dotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#93c5fd"/>
+      <stop offset="100%" style="stop-color:#3b82f6"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#bgGrad)" stroke="url(#bubbleGrad)" stroke-width="2"/>
+  
+  <!-- Inner glow effect -->
+  <circle cx="64" cy="64" r="58" fill="none" stroke="rgba(59,130,246,0.15)" stroke-width="4"/>
+  
+  <!-- Main chat bubble -->
+  <g filter="url(#shadow)">
+    <path d="M30 40 Q30 32 38 32 L90 32 Q98 32 98 40 L98 72 Q98 80 90 80 L72 80 L56 94 L52 80 L38 80 Q30 80 30 72 Z" 
+          fill="url(#bubbleGrad)" opacity="0.95"/>
+  </g>
+  
+  <!-- Smaller chat bubble -->
+  <g filter="url(#shadow)" transform="translate(8, -16)">
+    <path d="M46 52 Q46 46 52 46 L82 46 Q88 46 88 52 L88 68 Q88 74 82 74 L72 74 L64 82 L60 74 L52 74 Q46 74 46 68 Z" 
+          fill="url(#bubbleGrad2)" opacity="0.85"/>
+  </g>
+  
+  <!-- Typing dots -->
+  <circle cx="58" cy="60" r="3" fill="url(#dotGrad)" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" begin="0s"/>
+  </circle>
+  <circle cx="67" cy="60" r="3" fill="url(#dotGrad)" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" begin="0.3s"/>
+  </circle>
+  <circle cx="76" cy="60" r="3" fill="url(#dotGrad)" filter="url(#glow)">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite" begin="0.6s"/>
+  </circle>
+  
+  <!-- Outer ring pulse -->
+  <circle cx="64" cy="64" r="60" fill="none" stroke="url(#bubbleGrad)" stroke-width="1" opacity="0.3">
+    <animate attributeName="r" values="60;63;60" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.3;0.1;0.3" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
