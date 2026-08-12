@@ -1,0 +1,12 @@
+[package]
+name = "sentencize"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+description = "Rule-based sentence boundary detection: split text into sentences with abbreviation, decimal, ellipsis and quote handling. Zero deps."
+keywords = ["nlp", "sentence", "segmentation", "tokenizer", "text"]
+categories = ["text-processing", "parser-implementations"]
+repository = "https://github.com/yourname/sentencize"
+
+[dependencies]
