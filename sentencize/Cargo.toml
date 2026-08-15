@@ -1,12 +1,28 @@
 [package]
 name = "sentencize"
 version = "0.1.0"
-edition = "2021"
-rust-version = "1.75"
-license = "MIT OR Apache-2.0"
-description = "Rule-based sentence boundary detection: split text into sentences with abbreviation, decimal, ellipsis and quote handling. Zero deps."
+description = "Rule-based sentence boundary detection: split text into sentences with abbreviation, decimal, ellipsis and quote handling. Zero dependencies."
+readme = "README.md"
 keywords = ["nlp", "sentence", "segmentation", "tokenizer", "text"]
 categories = ["text-processing", "parser-implementations"]
-repository = "https://github.com/yourname/sentencize"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation = "https://docs.rs/sentencize"
+include = [
+    "src/**/*.rs",
+    "examples/**/*.rs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+]
 
 [dependencies]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]

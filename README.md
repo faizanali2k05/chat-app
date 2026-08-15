@@ -1,15 +1,51 @@
-# rust-crates workspace
+# sentencize
 
-Five v0.1 crates targeting researched gaps in the Rust ecosystem (2025–2026):
+[![crates.io](https://img.shields.io/crates/v/sentencize.svg)](https://crates.io/crates/sentencize)
+[![docs.rs](https://docs.rs/sentencize/badge.svg)](https://docs.rs/sentencize)
 
-| Crate | Gap it fills | Deps |
-|---|---|---|
-| `anystash` | Modern typemap (unmaintained `typemap` has no clean successor) | none |
-| `segfen` | Generic monoid segment tree + Fenwick tree, no_std | none |
-| `voxelops` | Scientific voxel processing (documented in not-yet-awesome-rust) | none |
-| `ogc-gml` | OGC GML 3.2 <-> geo-types (documented in not-yet-awesome-rust) | quick-xml, geo-types |
-| `sentencize` | Sentence segmentation for RAG/NLP pipelines | none |
+Rule-based sentence boundary detection for English text — pure Rust, zero
+dependencies, no `unsafe`.
 
-Build & test everything: `cargo test --workspace`
+```sh
+cargo add sentencize
+```
 
-Before publishing any crate: verify the name with `cargo publish --dry-run`, add your repository URL in `Cargo.toml`, and add LICENSE-MIT / LICENSE-APACHE files.
+```rust
+let sentences = sentencize::split("Dr. Smith left at 3.5 p.m. sharp. He said \"Go.\"");
+assert_eq!(sentences.len(), 2);
+```
+
+The crate itself lives in [`sentencize/`](sentencize/) — see its
+[README](sentencize/README.md) for full documentation, or the API docs on
+[docs.rs](https://docs.rs/sentencize).
+
+## Repository layout
+
+```
+.
+├── Cargo.toml              workspace manifest
+└── sentencize/             the published crate
+    ├── Cargo.toml
+    ├── CHANGELOG.md
+    ├── LICENSE-APACHE
+    ├── LICENSE-MIT
+    ├── README.md           crate documentation (shown on crates.io)
+    ├── examples/
+    │   └── basic.rs
+    └── src/
+        └── lib.rs
+```
+
+## Development
+
+```sh
+cargo build --workspace
+cargo test --workspace
+cargo run -p sentencize --example basic
+cargo doc -p sentencize --open
+```
+
+## License
+
+Dual-licensed under [MIT](sentencize/LICENSE-MIT) or
+[Apache-2.0](sentencize/LICENSE-APACHE), at your option.
